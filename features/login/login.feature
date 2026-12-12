@@ -14,7 +14,9 @@ Feature: Customer Login
         Given I have a registered account
         When I log in with valid credentials
         Then I should see my Account Overview
-
+        And I should see my customer name
+        And I should see my bank account
+        
     @negative
     Scenario: Unsuccessful login with an incorrect password
         Given I have a registered account

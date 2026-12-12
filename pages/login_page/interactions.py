@@ -1,16 +1,17 @@
 from core.base_page import BasePage
 from pages.login_page.elements import LoginElements
 
+
 class LoginInteractions(BasePage):
 
-    def fill_username(self, username):
-        self.send_keys(LoginElements.USERNAME_INPUT, username)
+    def open_login_page(self, url: str) -> None:
+        self.navigate(url)
 
-    def fill_password(self, password):
-        self.send_keys(LoginElements.PASSWORD_INPUT, password)
+    def fill_username(self, username: str) -> None:
+        self.fill(LoginElements.USERNAME_INPUT, username)
 
-    def click_login_button(self):
+    def fill_password(self, password: str) -> None:
+        self.fill(LoginElements.PASSWORD_INPUT, password)
+
+    def click_login_button(self) -> None:
         self.click(LoginElements.LOGIN_BUTTON)
-
-    def get_error_message(self):
-        return self.get_text(LoginElements.LOGIN_ERROR_MESSAGE)
