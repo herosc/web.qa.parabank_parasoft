@@ -16,13 +16,18 @@ class LoginExpectedResults:
 
 
 SUCCESS_LOGIN_USER = LoginUser(
-    username="cth01.topaz",
-    password="cth01.topaz",
+    username="h.ct01.topaz",
+    password="123456",
     name="Topaz Login Success",
-    account_id="35544"
+    account_id="13566"
 )
 
 WRONG_PASSWORD_USER = LoginUser(
     username="cth02.topaz", #lembrar de criar esse usuário quando for validar esse teste.
     password="invalid_password"
+)
+
+UNKNOWN_LOGIN_USER = LoginUser(
+    username="cth03.topaz", #esse usuário nunca vai existir.
+    password="cth03.topaz"
 )
