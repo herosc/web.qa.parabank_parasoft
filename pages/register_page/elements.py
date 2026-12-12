@@ -17,3 +17,5 @@ class RegistrationElements:
     REGISTER_BUTTON = (By.CSS_SELECTOR, "input[value='Register']")
 
     ERROR_MESSAGE = (By.CLASS_NAME, "error")
+
+    WELCOME_MESSAGE = (By.CLASS_NAME, "title")

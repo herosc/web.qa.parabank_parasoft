@@ -9,7 +9,7 @@ class RegistrationActions:
     def open_registration_page(self, url: str) -> None:
         self.interactions.open_registration_page(url)
 
-    def fill_registration_form(self, first_name: str, last_name: str, address: str, city: str, state: str, zip_code: str, phone_number: str, ssn: str, username: str, password: str, confirm_password: str) -> None:
+    def fill_registration_form(self, first_name: str, last_name: str, address: str, city: str, state: str, zip_code: str, phone_number: str, ssn: str, username: str, password: str, password_confirmation: str) -> None:
         self.interactions.fill_first_name(first_name)
         self.interactions.fill_last_name(last_name)
         self.interactions.fill_address(address)
@@ -20,4 +20,7 @@ class RegistrationActions:
         self.interactions.fill_ssn(ssn)
         self.interactions.fill_username(username)
         self.interactions.fill_password(password)
-        self.interactions.fill_confirm_password(confirm_password)
+        self.interactions.fill_confirm_password(password_confirmation)
+
+    def submit_registration_form(self) -> None:
+        self.interactions.click_register_button()

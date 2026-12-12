@@ -1,3 +1,4 @@
+@registration @web
 Feature: Customer Registration
 
     As a new user
@@ -9,6 +10,6 @@ Feature: Customer Registration
 
   @positive @smoke
   Scenario: Register a new customer
-    Given I fill in the registration form with valid data
+    When I fill in the registration form with valid data
     And I submit the registration form
     Then I should see a confirmation message indicating successful registration

@@ -3,5 +3,5 @@ from pages.register_page.elements import RegistrationElements
 
 class RegistrationQuestions(BasePage):
 
-    def get_error_message(self) -> str:
-        return self.get_text(RegistrationElements.ERROR_MESSAGE)
+    def get_welcome_message(self) -> str:
+        return self.get_text(RegistrationElements.WELCOME_MESSAGE)

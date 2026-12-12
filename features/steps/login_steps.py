@@ -1,13 +1,11 @@
 
 from behave import given, when, then
-
 from data.login.login_data import (
     SUCCESS_LOGIN_USER,
     WRONG_PASSWORD_USER,
     UNKNOWN_LOGIN_USER,
     LoginExpectedResults
 )
-
 from pages.login_page.actions import LoginActions
 from pages.login_page.questions import LoginQuestions
 from pages.accounts_page.questions import AccountsQuestions
