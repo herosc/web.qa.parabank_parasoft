@@ -1,18 +1,25 @@
-@Login @web
-Feature: Customer Login 
+@login @web
+Feature: Customer Login
 
     As a registered user
     I want to be able to access my bank account
     So that I can manage my finances
 
+    Background:
+        Given I have a registered account
+
     @positive @smoke
     Scenario: Successful login
-        Given I have a registered account
-        When I log in valid credentials
-        Then I should be able to see my Account Overview
+        When I log in with valid credentials
+        Then I should see my Account Overview
 
     @negative
-    Scenario: Unsuccessful Login with invalid credentials
-        Given I have a registered account
-        When I try to log in with a wrong password
-        Then I should see the error message
+    Scenario: Unsuccessful login with an incorrect password
+        When I try to log in with an incorrect password
+        Then I should see an authentication error message
+    
+    @negative
+    Scenario: Login with an unknown username
+        Given I am an unregistered user
+        When I try to log in with an unknown username
+        Then I should see an authentication error message
