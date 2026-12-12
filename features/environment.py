@@ -5,6 +5,7 @@ def before_all(context):
     userdata = context.config.userdata
 
     context.base_url = userdata["base_url"]
+    context.register_url = userdata["register_url"]
     context.browser = userdata["browser"]
     context.headless = userdata.getbool("headless")
     context.timeout = userdata.getint("timeout")
