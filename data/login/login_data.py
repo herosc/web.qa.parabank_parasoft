@@ -1,0 +1,28 @@
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class LoginUser:
+    username: str
+    password: str
+    name: str | None = None
+    account_id: str | None = None
+
+
+class LoginExpectedResults:
+    ACCOUNT_OVERVIEW_TITLE = "Accounts Overview"
+    INVALID_CREDENTIALS_MESSAGE = "The username and password could not be verified."
+    EMPTY_CREDENTIALS_MESSAGE = "Please enter a username and password."
+
+
+SUCCESS_LOGIN_USER = LoginUser(
+    username="cth01.topaz",
+    password="cth01.topaz",
+    name="Topaz Login Success",
+    account_id="35544"
+)
+
+WRONG_PASSWORD_USER = LoginUser(
+    username="cth02.topaz", #lembrar de criar esse usuário quando for validar esse teste.
+    password="invalid_password"
+)
