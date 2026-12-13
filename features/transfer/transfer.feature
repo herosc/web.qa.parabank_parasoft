@@ -14,3 +14,10 @@ Feature: Customer Transfer Between Accounts
         And I fill in the transfer form with valid data
         And I submit the transfer form
         Then I should see a confirmation message indicating successful transfer
+    
+    @negative
+    Scenario: Transfer funds without specifying an amount
+        When I navigate to the transfer page
+        And I fill in the transfer form without an amount
+        And I submit the transfer form
+        Then I should see a transfer error message

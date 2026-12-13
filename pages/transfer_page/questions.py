@@ -17,3 +17,6 @@ class TransferQuestions(BasePage):
 
     def get_destination_account(self) -> str:
         return self.get_text(TransferElements.DESTINATION_ACCOUNT_RESULT)
+
+    def get_error_message(self) -> str:
+        return self.get_text(TransferElements.ERROR_MESSAGE).strip()
