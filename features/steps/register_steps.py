@@ -58,3 +58,15 @@ def step_validate_duplicate_username_error(context):
     assert actual == expected, (
         f"Expected: {expected}. Actual: {actual}."
     )
+
+@then("I should see a confirmation message indicating successful registration")
+def step_validate_successful_registration(context):
+    actual = context.registration_questions.get_welcome_message()
+
+    expected = RegistrationExpectedResults.WELCOME_MESSAGE.format(
+        username=context.user.username
+    )
+
+    assert actual == expected, (
+        f"Expected: {expected}. Actual: {actual}."
+    )
