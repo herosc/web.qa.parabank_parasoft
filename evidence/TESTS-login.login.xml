@@ -1,0 +1,45 @@
+<testsuite name="login.login.Customer Login" tests="3" errors="0" failures="0" skipped="0" time="4.874182" timestamp="2026-12-13T12:23:54.476274" hostname="Monstrengo"><testcase classname="login.login.Customer Login" name="Successful login" status="passed" time="1.854858"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @positive @smoke
+  Scenario: Successful login
+    Given I am on the login page ... passed in 0.708s
+    Given I have a registered account ... passed in 0.001s
+    When I log in with valid credentials ... passed in 0.529s
+    Then I should see my Account Overview ... passed in 0.551s
+    And I should see my customer name ... passed in 0.033s
+    And I should see my bank account ... passed in 0.033s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="login.login.Customer Login" name="Unsuccessful login with an incorrect password" status="passed" time="1.311659"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative
+  Scenario: Unsuccessful login with an incorrect password
+    Given I am on the login page ... passed in 0.265s
+    Given I have a registered account ... passed in 0.001s
+    When I try to log in with an incorrect password ... passed in 0.486s
+    Then I should see an authentication error message ... passed in 0.560s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="login.login.Customer Login" name="Login with an unknown username" status="passed" time="1.707665"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative
+  Scenario: Login with an unknown username
+    Given I am on the login page ... passed in 0.545s
+    Given I am an unregistered user ... passed in 0.002s
+    When I try to log in with an unknown username ... passed in 0.599s
+    Then I should see an authentication error message ... passed in 0.562s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

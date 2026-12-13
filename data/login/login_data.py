@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-
+from uuid import uuid4
+from dataclasses import dataclass, replace
 
 @dataclass(frozen=True)
 class LoginUser:
@@ -22,12 +23,12 @@ SUCCESS_LOGIN_USER = LoginUser(
     account_id="13566"
 )
 
-WRONG_PASSWORD_USER = LoginUser(
-    username="cth02.topaz", #lembrar de criar esse usuário quando for validar esse teste.
+WRONG_PASSWORD_USER = replace(
+    SUCCESS_LOGIN_USER,
     password="invalid_password"
 )
 
 UNKNOWN_LOGIN_USER = LoginUser(
-    username="cth03.topaz", #esse usuário nunca vai existir.
+    username=f"unknown_{uuid4().hex}", #esse usuário nunca vai existir.
     password="cth03.topaz"
 )

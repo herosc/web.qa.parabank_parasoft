@@ -8,11 +8,26 @@ A ideia do projeto é cobrir cenários positivos e negativos de cadastro de usu�
 
 ## Importante - do ambiente
 
-O projeto funciona normalmente pela aplicação WEB da ParaBank (ParaSoft). Porém, este ambiente tem *limitações* que comprometem o funcionamento do projeto. Por se tratar de uma base *pública* de dados, ela é limpa *de forma regular*, se fazendo necessária a criação dos dados que serão utilizados nos testes todas as vezes. *Isso compromete a executabilidade deste projeto de automação de testes.* Por isso, como solução técnica, recomendo que rode o projeto utilizando o docker com ambiente local, crie os dados necessários para os testes via API (apenas uma vez, já que estamos rodando localmente) e poderá executar todos os testes sem problemas.
+O projeto funciona normalmente pela aplicação WEB da ParaBank (ParaSoft). Porém, este ambiente tem *limitações* que comprometem o funcionamento do projeto. Por se tratar de uma base *pública* de dados, ela é limpa *de forma regular*, se fazendo necessária a criação dos dados que serão utilizados nos testes todas as vezes. *Isso compromete a executabilidade deste projeto de automação de testes.* Por isso, como solução técnica, recomendo que rode o projeto utilizando o docker com ambiente local, crie os dados necessários para os testes (apenas uma vez, já que estamos rodando localmente) e poderá executar todos os testes sem problemas:
+
+| Dado | Login | Transferência |
+| --- | --- | --- |
+| Username | h.ct01.topaz | cth03.topaz |
+| Password | 123456 | 123456 |
+| First Name | Topaz | Livre |
+| Last Name | Login Success | Livre |
+| Contas necessárias | Uma | Duas |
+| Account IDs | Consultar após cadastro | Consultar após criação |
 
 ## Status do projeto
 
-A infraestrutura de automação foi implementada e validada localmente. Os cenários de teste funcionais e seus respectivos Page Objects estão em desenvolvimento. O escopo e a estrutura de diretórios apresentados a seguir descrevem a solução planejada; nem todos os arquivos ou cenários estão disponíveis neste momento.
+A infraestrutura de automação e os cenários funcionais previstos no desafio técnico foram implementados.
+
+O projeto contempla sete cenários automatizados, incluindo fluxos positivos e negativos de registro de usuários, autenticação e transferência de fundos.
+
+A execução é suportada tanto no ambiente público do ParaBank quanto em uma instância local via Docker.
+
+A preparação automatizada de massa de testes via API permanece como uma oportunidade de evolução do projeto.
 
 ## Tecnologias utilizadas
 
