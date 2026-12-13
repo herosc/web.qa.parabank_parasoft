@@ -1,5 +1,7 @@
 from attr import dataclass
 from faker import Faker
+from dataclasses import dataclass, replace
+from data.login.login_data import SUCCESS_LOGIN_USER
 
 fake = Faker("en_US")
 
@@ -19,6 +21,7 @@ class RegistrationUser:
 
 class RegistrationExpectedResults:
     WELCOME_MESSAGE = "Welcome {username}"
+    DUPLICATE_USERNAME_MESSAGE = "This username already exists."
 
 def generate_registration_user() -> RegistrationUser:
     return RegistrationUser(
@@ -33,4 +36,10 @@ def generate_registration_user() -> RegistrationUser:
         username=f"topaz.{fake.user_name()}",
         password="123456",
         password_confirmation="123456"
+    )
+
+def generate_duplicate_registration_user() -> RegistrationUser:
+    return replace(
+        generate_registration_user(),
+        username=SUCCESS_LOGIN_USER.username
     )

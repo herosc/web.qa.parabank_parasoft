@@ -13,3 +13,9 @@ Feature: Customer Registration
     When I fill in the registration form with valid data
     And I submit the registration form
     Then I should see a confirmation message indicating successful registration
+
+  @negative
+  Scenario: Register a customer with an existing username
+    When I fill in the registration form with an existing username
+    And I submit the registration form
+    Then I should see a duplicate username error message
