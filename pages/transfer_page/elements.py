@@ -14,3 +14,5 @@ class TransferElements:
     TRANSFER_AMOUNT_RESULT = (By.ID, "amountResult")
     SOURCE_ACCOUNT_RESULT = (By.ID, "fromAccountIdResult")
     DESTINATION_ACCOUNT_RESULT = (By.ID, "toAccountIdResult")
+
+    ERROR_MESSAGE = (By.CSS_SELECTOR, "#showError > p.error")

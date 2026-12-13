@@ -12,7 +12,7 @@ class TransferActions:
 
     def fill_transfer_form(
         self,
-        amount: int,
+        amount: int | str,
         source_account: str,
         destination_account: str
     ) -> None:

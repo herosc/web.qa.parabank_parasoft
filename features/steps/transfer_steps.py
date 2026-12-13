@@ -1,5 +1,5 @@
 from behave import given, when, then
-from data.transfer.transfer_data import (SUCCESS_TRANSFER_USER, TransferExpectedResults)
+from data.transfer.transfer_data import (SUCCESS_TRANSFER_USER,EMPTY_AMOUNT_TRANSFER_USER, TransferExpectedResults)
 
 from data.login.login_data import LoginExpectedResults
 from pages.login_page.actions import LoginActions
@@ -70,6 +70,26 @@ def step_validate_transfer_confirmation(context):
         source_account=context.user.source_account,
         destination_account=context.user.destination_account
     )
+
+    assert actual == expected, (
+        f"Expected: {expected}. Actual: {actual}."
+    )
+
+@when("I fill in the transfer form without an amount")
+def step_fill_transfer_form_without_amount(context):
+    context.user = EMPTY_AMOUNT_TRANSFER_USER
+
+    context.transfer_actions.fill_transfer_form(
+        amount=context.user.amount,
+        source_account=context.user.source_account,
+        destination_account=context.user.destination_account
+    )
+
+
+@then("I should see a transfer error message")
+def step_validate_transfer_error_message(context):
+    actual = context.transfer_questions.get_error_message()
+    expected = TransferExpectedResults.EMPTY_AMOUNT_MESSAGE
 
     assert actual == expected, (
         f"Expected: {expected}. Actual: {actual}."

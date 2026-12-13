@@ -7,7 +7,7 @@ class TransferInteractions(BasePage):
     def click_transfer_funds_link(self) -> None:
         self.click(TransferElements.TRANSFER_FUNDS_LINK)
 
-    def fill_amount(self, amount: int) -> None:
+    def fill_amount(self, amount: int | str) -> None:
         self.fill(TransferElements.AMOUNT_INPUT, str(amount))
 
     def select_source_account(self, account_id: str) -> None:
