@@ -132,56 +132,81 @@ Após a inicialização da aplicação, o ParaBank estará disponível no seguin
 
 ## Execução dos testes
 
-Todos os testes:
+Os comandos devem ser executados na raiz do projeto, com o ambiente virtual (`.venv`) ativo e as dependências instaladas.
+
+### Seleção do ambiente
+
+Crie o arquivo `.env` a partir do `.env.example`:
 
 ```bash
-python -m behave
+cp .env.example .env
 ```
 
-Para executar sem uma janela visível do navegador:
+Configure suas preferências de execução:
 
-```bash
-python -m behave -D headless=true
+```dotenv
+TEST_ENV=local
+HEADLESS=true
 ```
 
-Para validar o vínculo entre os cenários Gherkin e os Step Definitions, sem executar os steps:
+Caso o `.env` não seja configurado, será utilizado o ambiente público com o navegador visível.
 
-```bash
-python -m behave --dry-run
-```
+| Ambiente | Comando |
+| --- | --- |
+| Padrão | `python -m behave` |
+| Público | `python -m behave -D env=public` |
+| Local (Docker) | `python -m behave -D env=local` |
 
-Para executar uma funcionalidade específica (quando o respectivo arquivo estiver disponível):
+Para executar localmente, o Docker deve estar em execução e a aplicação inicializada com `docker compose up -d`.
 
-```bash
-python -m behave features/register/register.feature
-python -m behave features/login/login.feature
-python -m behave features/transfer/transfer.feature
-```
+### Execução por funcionalidade ou classificação
 
-Execução local com Docker:
+| Escopo | Comando |
+| --- | --- |
+| Regressão completa | `python -m behave` |
+| Login | `python -m behave --tags="@login"` |
+| Registro | `python -m behave --tags="@registration"` |
+| Transferência | `python -m behave --tags="@transfer"` |
+| Testes positivos | `python -m behave --tags="@positive"` |
+| Testes negativos | `python -m behave --tags="@negative"` |
+| Smoke Tests | `python -m behave --tags="@smoke"` |
+| Cenário específico | `python -m behave --name="Successful login"` |
+| Validação dos Steps | `python -m behave --dry-run` |
 
-```bash
-python -m behave -D base_url=http://localhost:8080/parabank/index.htm
-```
+### Parâmetros de execução
 
-### Configuração de execução
+As configurações do framework estão centralizadas no `behave.ini`, enquanto o `.env` define as preferências individuais de execução.
 
-O arquivo `behave.ini` centraliza as configurações do executor de testes e os parâmetros personalizados de execução.
+Os parâmetros podem ser sobrescritos pela linha de comando:
 
-| Parâmetro | Valor padrão | Finalidade |
+| Parâmetro | Valores | Finalidade |
 | --- | --- | --- |
-| `base_url` | `https://parabank.parasoft.com/parabank/index.htm` | Endereço de entrada da aplicação sob teste |
-| `browser` | `chrome` | Seleção do navegador (somente Chrome atualmente) |
-| `headless` | `false` | Controle da visibilidade do navegador |
-| `timeout` | `10` | Tempo limite das esperas explícitas por elementos, em segundos |
+| `env` | `local`, `public` | Seleção do ambiente |
+| `headless` | `true`, `false` | Visibilidade do navegador |
+| `timeout` | Segundos (padrão: 10) | Tempo das esperas explícitas |
+| `browser` | `chrome` | Seleção do navegador |
 
-Os parâmetros personalizados podem ser sobrescritos durante a execução, sem modificar o código-fonte:
+### Combinando parâmetros
+
+**Testes negativos de Login:**
 
 ```bash
-python -m behave -D headless=true -D timeout=20
+python -m behave --tags="@login and @negative"
 ```
 
-O `timeout` controla as esperas explícitas por elementos, não a duração máxima do teste completo ou do carregamento da página.
+**Transferência no ambiente local:**
+
+```bash
+python -m behave --tags="@transfer" -D env=local
+```
+
+**Regressão local em modo headless:**
+
+```bash
+python -m behave -D env=local -D headless=true
+```
+
+> Os ambientes local e público possuem bancos de dados independentes. Certifique-se de que a massa de testes necessária esteja disponível no ambiente selecionado.
 
 ## Arquitetura
 
