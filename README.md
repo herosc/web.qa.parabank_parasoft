@@ -2,9 +2,13 @@
 
 # ParaBank — Automação de Testes Web
 
-Projeto de automação de testes web baseado em BDD para a aplicação [ParaBank](https://parabank.parasoft.com/parabank/index.htm), desenvolvido com Python, Behave e Selenium WebDriver.
+Projeto de automação de testes web baseado em *BDD* para a [ParaBank](https://parabank.parasoft.com/parabank/index.htm), desenvolvido com *Python*, *Behave* e *Selenium WebDriver*.
 
-O projeto foi concebido para cobrir cenários positivos e negativos de cadastro de usuários, autenticação e transferência de fundos, com foco em especificações legíveis, código de automação reutilizável e cenários de teste independentes.
+A ideia do projeto é cobrir cenários positivos e negativos de cadastro de usuários, autenticação e transferência de fundos, com foco em especificações claras, código de automação reutilizável e cenários de teste independentes.
+
+## Importante - do ambiente
+
+O projeto funciona normalmente pela aplicação WEB da ParaBank (ParaSoft). Porém, este ambiente tem *limitações* que comprometem o funcionamento do projeto. Por se tratar de uma base *pública* de dados, ela é limpa *de forma regular*, se fazendo necessária a criação dos dados que serão utilizados nos testes todas as vezes. *Isso compromete a executabilidade deste projeto de automação de testes.* Por isso, como solução técnica, recomendo que rode o projeto utilizando o docker com ambiente local, crie os dados necessários para os testes via API (apenas uma vez, já que estamos rodando localmente) e poderá executar todos os testes sem problemas.
 
 ## Status do projeto
 
@@ -30,9 +34,8 @@ As versões das dependências estão fixadas no `requirements.txt` para garantir
 - [Python 3.13.x](https://www.python.org/downloads/), com pip e venv disponíveis.
 - [Google Chrome](https://www.google.com/chrome/) instalado localmente.
 - [Git](https://git-scm.com/downloads), caso o repositório seja clonado.
+- [Docker Desktop com Docker Compose](https://docs.docker.com/desktop/setup/install/windows-install/) (opcional, para execução local do ParaBank)
 - Acesso à internet para instalar as dependências, acessar o ParaBank e permitir que o Selenium Manager obtenha um driver compatível, quando necessário.
-
-O VS Code é opcional. Em condições normais, não é necessário utilizar uma IDE específica, instalar o Behave globalmente ou instalar o ChromeDriver manualmente.
 
 ### 1. Obter o repositório
 
@@ -94,11 +97,42 @@ A versão esperada do Behave é `1.3.3`. O ambiente virtual não é versionado e
 python -c "from selenium import webdriver; driver = webdriver.Chrome(); driver.quit()"
 ```
 
-O Chrome deve abrir e fechar sem lançar uma exceção. O Selenium Manager resolve automaticamente o driver do navegador quando ainda não há um driver compatível disponível. A primeira execução pode exigir um download.
+O Chrome deve abrir e fechar sem erros.
+
+### 5. Execução local e Docker
+
+Instale o Docker seguindo a documentação oficial.
+Depois, inicialize o Docker:
+
+```bash
+docker --version
+docker compose version
+docker info
+```
+
+O arquivo `compose.yaml` está disponível na raiz do projeto com todas as configurações necessárias.
+Execute:
+
+```bash
+docker compose up -d
+```
+
+Na primeira vez, a imagem do ParaBank será baixada *automaticamente*.
+Para verificar o status do containter:
+
+```bash
+docker compose ps
+```
+
+Após a inicialização da aplicação, o ParaBank estará disponível no seguinte endereço:
+
+`http://localhost:8080/parabank/index.htm`
+
+*Não é necessário clonar ou compilar o código-fonte do ParaBank*.
 
 ## Execução dos testes
 
-Após a implementação das features funcionais, execute a suíte completa a partir da raiz do projeto:
+Todos os testes:
 
 ```bash
 python -m behave
@@ -116,12 +150,6 @@ Para validar o vínculo entre os cenários Gherkin e os Step Definitions, sem ex
 python -m behave --dry-run
 ```
 
-Para executar somente os cenários funcionais que utilizam o navegador:
-
-```bash
-python -m behave --tags="@web and not @setup"
-```
-
 Para executar uma funcionalidade específica (quando o respectivo arquivo estiver disponível):
 
 ```bash
@@ -130,7 +158,11 @@ python -m behave features/login/login.feature
 python -m behave features/transfer/transfer.feature
 ```
 
-Os cenários locais de validação da infraestrutura, identificados pela tag `@setup`, são excluídos da execução padrão e não fazem parte da suíte de testes distribuída. Até que os arquivos de features funcionais sejam adicionados, uma cópia recém-obtida do repositório poderá informar que não existem features ou cenários para executar. Isso é esperado no estágio atual de desenvolvimento.
+Execução local com Docker:
+
+```bash
+python -m behave -D base_url=http://localhost:8080/parabank/index.htm
+```
 
 ### Configuração de execução
 
@@ -149,7 +181,7 @@ Os parâmetros personalizados podem ser sobrescritos durante a execução, sem m
 python -m behave -D headless=true -D timeout=20
 ```
 
-O parâmetro `timeout` controla as esperas explícitas por elementos, não a duração máxima do teste completo ou do carregamento da página.
+O `timeout` controla as esperas explícitas por elementos, não a duração máxima do teste completo ou do carregamento da página.
 
 ## Arquitetura
 
@@ -219,43 +251,9 @@ web.qa.parabank_parasoft/
 
 ### Fluxo de execução
 
-```text
-Feature (Given / When / Then)
-    └── Step Definitions
-        ├── Data
-        ├── Actions
-        │   └── Interactions
-        │       ├── Elements (localizadores)
-        │       └── Core → Selenium WebDriver
-        └── Questions
-            ├── Elements (localizadores)
-            └── Core → Selenium WebDriver
-```
-
 As Actions compõem interações específicas da página. Tanto Interactions quanto Questions utilizam Elements para obter localizadores e Core para realizar operações genéricas do navegador. Elements fornece as definições dos localizadores, mas não executa comandos no navegador.
 
 A utilização prevista é que um step de login invoque uma Action parametrizada, responsável por preencher o nome de usuário e a senha e submeter o formulário. Um step posterior consulta o estado resultante da aplicação e valida o comportamento esperado. A mesma Action pode atender a cenários de login válido e inválido sem duplicar a sequência de interações.
-
-### Decisões arquiteturais
-
-- **Separação de responsabilidades:** localizadores, comportamentos de componentes, operações compostas e consultas de estado possuem papéis distintos. Uma alteração de localizador deve, normalmente, ficar restrita ao módulo Elements.
-- **Composição e herança:** Actions utilizam composição com Interactions; Interactions e Questions reutilizam comportamentos genéricos por meio de `BasePage`. As assertions de negócio permanecem nos Step Definitions, e não nos Page Objects.
-- **Modularidade pragmática:** os quatro módulos de cada página representam uma convenção organizacional, não uma estrutura obrigatória de arquivos. Módulos e métodos são introduzidos somente quando acrescentam clareza, reusabilidade ou manutenibilidade, em alinhamento com os princípios KISS e YAGNI. Um POM convencional de classe única por página também seria válido para uma suíte pequena; a abordagem em camadas assume o custo de arquivos e importações adicionais em troca de limites explícitos entre responsabilidades.
-- **Implicit Namespace Packages:** o projeto omite intencionalmente os arquivos vazios `__init__.py`, utilizando o suporte do Python a pacotes de namespace implícitos ([PEP 420](https://peps.python.org/pep-0420/)). A execução deve partir da raiz do repositório para disponibilizar os módulos locais no caminho de importação. Pacotes regulares podem ser introduzidos caso surjam conflitos de importação ou requisitos de empacotamento.
-- **Esperas explícitas (Explicit Waits):** as operações compartilhadas do Selenium utilizam `WebDriverWait` e condições esperadas, em vez de esperas fixas como estratégia padrão de sincronização. Condições mais específicas podem ser adicionadas para componentes dinâmicos quando necessário.
-- **Ciclo de vida do navegador:** `environment.py` lê os parâmetros de execução do `behave.ini` e cria um novo WebDriver para cada cenário identificado pela tag `@web`. O método `context.add_cleanup()` registra o encerramento do navegador durante a limpeza do contexto do cenário, inclusive quando um step falha.
-- **Independência dos cenários:** cada cenário funcional deve estabelecer suas próprias precondições e não depender do sucesso de outro cenário. Uma nova instância do navegador isola o estado da sessão, mas não os dados persistidos na aplicação; usuários únicos e dados controlados de contas serão utilizados conforme necessário.
-- **Legibilidade do BDD:** os cenários são agrupados por funcionalidade e escritos em inglês, no nível do comportamento de negócio. `Scenario Outline` e `Examples` serão utilizados quando contribuírem para a cobertura e a legibilidade.
-
-## Escopo funcional
-
-| Funcionalidade | Cobertura planejada |
-| --- | --- |
-| Cadastro de usuários | Cadastro válido e cenários negativos de validação. |
-| Autenticação | Credenciais válidas e inválidas. |
-| Transferência de fundos | Transferências válidas e cenários de entradas inválidas ou regras de negócio. |
-
-A matriz definitiva de cenários e os resultados esperados serão fundamentados nos testes exploratórios do ParaBank. Por se tratar de uma aplicação pública de demonstração, o comportamento observado pode divergir de regras bancárias convencionais. Devem ser utilizados exclusivamente dados de teste sintéticos, e as configurações compartilhadas da aplicação não devem ser modificadas.
 
 ## Relatórios e evidências
 
