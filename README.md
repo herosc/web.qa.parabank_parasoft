@@ -1,5 +1,3 @@
-**🇧🇷 Português** | [🇺🇸 English](README.en.md)
-
 # ParaBank — Automação de Testes Web
 
 Projeto de automação de testes web baseado em *BDD* para a [ParaBank](https://parabank.parasoft.com/parabank/index.htm), desenvolvido com *Python*, *Behave* e *Selenium WebDriver*.
