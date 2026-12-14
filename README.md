@@ -149,6 +149,12 @@ Após a inicialização da aplicação, o ParaBank estará disponível no seguin
 
 Os comandos devem ser executados na raiz do projeto, com o ambiente virtual (`.venv`) ativo e as dependências instaladas.
 
+Para que os testes gerem um relatório de evidência, rode:
+
+```bash
+python -m behave -D env=local -D headless=true -f modern-html -o evidence/regression.html
+```
+
 ### Seleção do ambiente
 
 Crie o arquivo `.env` a partir do `.env.example`:
